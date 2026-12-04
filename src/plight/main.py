@@ -32,7 +32,7 @@ MOOD = (
     "anticipation",
 )
 
-def store_mood(text) -> bool:
+def store_mood(text) -> None:
     words = re.findall(r"\w+", text)
 
     for word in words:
@@ -42,6 +42,5 @@ def store_mood(text) -> bool:
     else:
         raise CouldNotStoreMood("Could not store mood!")
 
-    return True
 
 
