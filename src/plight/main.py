@@ -14,16 +14,19 @@ def main() -> None:
         description = "Plight allows you to document your mood at the end of the day, and generates plots and data based on it.",
     )
 
-    parser.add_argument("-a", "--add", type = str, help = "Add your mood after the flag", required = True)
+    parser.add_argument("-a", "--add", type = str, help = "Add your mood after the flag")
     parser.add_argument("-v", "--version", action = "version", version = "%(prog)s 0.1.0", help = "Display current version")
+    parser.add_argument("-l", "--list", action = "store_true", help = "List all logged entries")
 
     args = parser.parse_args()
 
+    
     try:
         store_mood(args.add)
     except CouldNotStoreMood as e:
         print(e)
-        exit(1)
+        exit(1) 
+    
 
 MOOD = (
     "joy",
@@ -37,6 +40,9 @@ MOOD = (
 )
 
 def store_mood(text) -> None:
+    if not text:
+        exit(1)
+
     connection = sqlite3.connect(PATH_TO_DATABASE)
     cursor = connection.cursor()
 
