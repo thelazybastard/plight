@@ -79,6 +79,12 @@ def confirm_storage():
         elif second_response == preferable_responses[1]:
             break
 
+        third_response = input("THIS GENUINELY CANNOT BE UNDONE!(y/n): ").lower()
+        if third_response not in preferable_responses:
+            continue
+        elif third_response == preferable_responses[1]:
+            break
+
         return True
     
     return False
