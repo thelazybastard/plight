@@ -1,5 +1,6 @@
 import argparse
 import re
+import sqlite3
 
 class CouldNotStoreMood(Exception):
     pass
@@ -35,9 +36,22 @@ MOOD = (
 def store_mood(text) -> None:
     words = re.findall(r"\w+", text)
 
+    connection = sqlite3.connect("./src/plight/database/plight_database.db")
+    cursor = connection.cursor()
+
+    cursor.execute(
+        """CREATE TABLE IF NOT EXISTS
+        mood(timeframe TEXT, mood TEXT)"""
+    )
+
     for word in words:
         if word in MOOD:
             # TODO: STORE DATA TO DATABASE
+            cursor.execute("""INSERT INTO mood VALUES ('2025-01-12', 'joy')""")
+            cursor.execute("""SELECT * FROM mood""")
+            connection.commit()
+            test = cursor.fetchall()
+            print(test)
             break
     else:
         raise CouldNotStoreMood("Could not store mood!")
