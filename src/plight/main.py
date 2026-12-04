@@ -3,6 +3,8 @@ import re
 import datetime
 import sqlite3
 
+PATH_TO_DATABASE = "./src/plight/database/plight_database.db"
+
 class CouldNotStoreMood(Exception):
     pass
 
@@ -35,7 +37,7 @@ MOOD = (
 )
 
 def store_mood(text) -> None:
-    connection = sqlite3.connect("./src/plight/database/plight_database.db")
+    connection = sqlite3.connect(PATH_TO_DATABASE)
     cursor = connection.cursor()
 
     cursor.execute(
