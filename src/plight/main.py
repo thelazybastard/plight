@@ -46,8 +46,9 @@ def store_mood(text) -> None:
     if text in MOOD:
         year, hour = get_time()
 
-        cursor.execute(f"INSERT INTO mood VALUES ('{year}', '{hour}', '{text}')")     
-        connection.commit()
+        if confirm_storage():
+            cursor.execute(f"INSERT INTO mood VALUES ('{year}', '{hour}', '{text}')")     
+            connection.commit()
     else:
         raise CouldNotStoreMood("Could not store mood!")
 
@@ -59,6 +60,26 @@ def get_time():
 
     # return year and hour
     return (year, time.split(":")[0])
+
+def confirm_storage():
+    preferable_responses = ['y', 'n']
+   
+    while True:
+        first_response = input("ARE YOU SURE THIS IS HOW YOU ARE FEELING? (y/n): ").lower()
+        if first_response not in preferable_responses:
+            continue
+        elif first_response == preferable_responses[1]:
+            break
+
+        second_response = input("ARE YOU ABSOLUTELY SURE?(y/n): ").lower()
+        if second_response not in preferable_responses:
+            continue
+        elif second_response == preferable_responses[1]:
+            break
+
+        return True
+    
+    return False
 
 
 
