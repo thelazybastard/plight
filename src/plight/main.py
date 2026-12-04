@@ -1,5 +1,6 @@
 import argparse
 import re
+import datetime
 import sqlite3
 
 class CouldNotStoreMood(Exception):
@@ -41,20 +42,28 @@ def store_mood(text) -> None:
 
     cursor.execute(
         """CREATE TABLE IF NOT EXISTS
-        mood(timeframe TEXT, mood TEXT)"""
+        mood(date TEXT, hour TEXT, mood TEXT)"""
     )
 
     for word in words:
         if word in MOOD:
-            # TODO: STORE DATA TO DATABASE
-            cursor.execute("""INSERT INTO mood VALUES ('2025-01-12', 'joy')""")
-            cursor.execute("""SELECT * FROM mood""")
+            year, hour = get_time()
+
+            cursor.execute(f"INSERT INTO mood VALUES ('{year}', '{hour}', '{word}')")     
             connection.commit()
-            test = cursor.fetchall()
-            print(test)
+            
             break
     else:
         raise CouldNotStoreMood("Could not store mood!")
+
+
+def get_time():
+    current_time = str(datetime.datetime.now())
+
+    year, time = current_time.split(" ")
+
+    # return year and hour
+    return (year, time.split(":")[0])
 
 
 
