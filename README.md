@@ -30,7 +30,7 @@ uv run plight --add "angry"
 
 ```
 
-Run the program as it with the -h or --help flags or omit it altogether to display a list of features
+Run the program as it with the -h or --help flags to display a list of features
 
 ## License
 
