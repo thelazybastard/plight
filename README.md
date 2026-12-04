@@ -34,7 +34,7 @@ Run the program as it with the -h or --help flags or omit it altogether to displ
 
 ## License
 
-This project is licensed under the [MIT License]()
+This project is licensed under the [MIT License](https://github.com/thelazybastard/plight/blob/master/LICENSE)
 
 ## Credits and Third Party License
 
