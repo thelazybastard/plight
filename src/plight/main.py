@@ -49,7 +49,7 @@ def store_mood(text) -> None:
         year, hour = get_time()
 
         if confirm_storage():
-            cursor.execute(f"INSERT INTO mood VALUES ('{year}', '{hour}', '{text}')")     
+            cursor.execute("INSERT INTO mood VALUES (?, ?, ?)", (year, hour, text))     
             connection.commit()
     else:
         raise CouldNotStoreMood("Could not store mood!")
