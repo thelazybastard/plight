@@ -35,8 +35,6 @@ MOOD = (
 )
 
 def store_mood(text) -> None:
-    words = re.findall(r"\w+", text)
-
     connection = sqlite3.connect("./src/plight/database/plight_database.db")
     cursor = connection.cursor()
 
@@ -45,14 +43,11 @@ def store_mood(text) -> None:
         mood(date TEXT, hour TEXT, mood TEXT)"""
     )
 
-    for word in words:
-        if word in MOOD:
-            year, hour = get_time()
+    if text in MOOD:
+        year, hour = get_time()
 
-            cursor.execute(f"INSERT INTO mood VALUES ('{year}', '{hour}', '{word}')")     
-            connection.commit()
-            
-            break
+        cursor.execute(f"INSERT INTO mood VALUES ('{year}', '{hour}', '{text}')")     
+        connection.commit()
     else:
         raise CouldNotStoreMood("Could not store mood!")
 
