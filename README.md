@@ -32,6 +32,17 @@ uv run plight --add "angry"
 
 Run the program as it with the -h or --help flags to display a list of features
 
+Note: The program only accepts the 8 common emotions based off Robert Plutchik's wheel of emotions, namely:
+    
+- joy,
+- trust,
+- fear,
+- surprise,
+- sadness,
+- disgust,
+- anger,
+- anticipation,
+
 ## License
 
 This project is licensed under the [MIT License](https://github.com/thelazybastard/plight/blob/master/LICENSE)
