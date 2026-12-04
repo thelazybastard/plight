@@ -1,5 +1,8 @@
-import sys
 import argparse
+import re
+
+class CouldNotStoreMood(Exception):
+    pass
 
 def main() -> None:
     parser = argparse.ArgumentParser(
@@ -12,7 +15,11 @@ def main() -> None:
 
     args = parser.parse_args()
 
-    print(args.add)
+    try:
+        store_mood(args.add)
+    except CouldNotStoreMood as e:
+        print(e)
+        exit(1)
 
 MOOD = (
     "joy",
@@ -24,5 +31,17 @@ MOOD = (
     "anger",
     "anticipation",
 )
+
+def store_mood(text) -> bool:
+    words = re.findall(r"\w+", text)
+
+    for word in words:
+        if word in MOOD:
+            # TODO: STORE DATA TO DATABASE
+            break
+    else:
+        raise CouldNotStoreMood("Could not store mood!")
+
+    return True
 
 
