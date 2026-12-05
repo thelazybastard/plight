@@ -3,8 +3,9 @@ from tabulate import tabulate
 import datetime
 import sqlite3
 
-
 PATH_TO_DATABASE = "./src/plight/database/plight_database.db"
+connection = sqlite3.connect(PATH_TO_DATABASE)
+cursor = connection.cursor()
 
 class CouldNotStoreMood(Exception):
     pass
@@ -12,7 +13,7 @@ class CouldNotStoreMood(Exception):
 def main() -> None:
     parser = argparse.ArgumentParser(
         "plight",
-        description = "Plight allows you to document your mood at the end of the day, and generates plots and data based on it.",
+        description="Plight allows you to document your mood at the end of the day, and generates plots and data based on it.",
     )
 
     # TODO: REDO PARSER LOGIC
@@ -32,7 +33,10 @@ def main() -> None:
     
     
 
-MOOD = (
+def store_mood(text) -> None:
+    """Stores mood inside database"""
+
+    MOOD = (
     "joy",
     "trust",
     "fear",
@@ -41,16 +45,11 @@ MOOD = (
     "disgust",
     "anger",
     "anticipation",
-)
-
-def store_mood(text) -> None:
-    connection = sqlite3.connect(PATH_TO_DATABASE)
-    cursor = connection.cursor()
-
-    cursor.execute(
-        """CREATE TABLE IF NOT EXISTS
-        mood(date TEXT, hour TEXT, mood TEXT)"""
     )
+
+    cursor.execute("CREATE TABLE IF NOT EXISTS mood(date TEXT, hour TEXT, mood TEXT)")
+
+    text = text.lower()
 
     if text in MOOD:
         year, hour = get_time()
@@ -63,6 +62,7 @@ def store_mood(text) -> None:
 
 
 def get_time():
+    """Get current time as user executes program"""
     current_time = str(datetime.datetime.now())
 
     year, time = current_time.split(" ")
@@ -71,6 +71,8 @@ def get_time():
     return (year, time.split(":")[0])
 
 def confirm_storage():
+    """Confirm storing mood in database"""
+
     preferable_responses = ['y', 'n']
    
     while True:
@@ -97,8 +99,7 @@ def confirm_storage():
     return False
 
 def list_moods():
-    connection = sqlite3.connect(PATH_TO_DATABASE)
-    cursor = connection.cursor()
+    """Return mood currently in database as ASCII art"""
 
     result = cursor.execute("SELECT * FROM mood")
 
@@ -110,14 +111,14 @@ def list_moods():
     for data in result.fetchall():
         table.append(list(data))
 
-    return tabulate(table, headers, tablefmt = "outline")
+    return tabulate(table, headers, tablefmt="outline")
 
 def purge_database():
+    """Delete all data in database"""
     confirm = input("WARNING: ALL DATA WILL BE DELETED!: TYPE OUT 'I UNDERSTAND': ")
 
     if confirm.lower() == "i understand":
-        connection = sqlite3.connect(PATH_TO_DATABASE)
-        connection.cursor().execute("DROP TABLE mood")
+        connection.execute("DROP TABLE mood")
 
 
 
