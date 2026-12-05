@@ -117,7 +117,8 @@ def purge_database():
 
     if confirm.lower() == "i understand":
         connection = sqlite3.connect(PATH_TO_DATABASE)
-        cursor = connection.execute("DROP TABLE mood")
+        connection.cursor().execute("DROP TABLE mood")
+
 
 
 
