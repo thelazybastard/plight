@@ -1,7 +1,8 @@
 import argparse
-import re
+from tabulate import tabulate
 import datetime
 import sqlite3
+
 
 PATH_TO_DATABASE = "./src/plight/database/plight_database.db"
 
@@ -24,6 +25,8 @@ def main() -> None:
     args = parser.parse_args()
 
     print(args.add)
+
+    list_moods()
     
     
 
@@ -94,6 +97,18 @@ def confirm_storage():
 def list_moods():
     connection = sqlite3.connect(PATH_TO_DATABASE)
     cursor = connection.cursor()
-    
-    result = cursor.execute("SELECT * FROM mood").fetchone()
+
+    result = cursor.execute("SELECT * FROM mood")
+
+    headers = []
+    for header in cursor.description:
+        headers.append(header[0])
+
+    table = []
+    for data in result.fetchall():
+        table.append(list(data))
+
+    return tabulate(table, headers, tablefmt = "outline")
+
+
 

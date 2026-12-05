@@ -7,7 +7,9 @@ authors = [
     { name = "Monish H. Giani", email = "monishgiani@gmail.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "tabulate>=0.10.0",
+]
 
 [project.scripts]
 plight = "plight.main:main"
