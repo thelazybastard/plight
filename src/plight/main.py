@@ -15,6 +15,7 @@ def main() -> None:
         description = "Plight allows you to document your mood at the end of the day, and generates plots and data based on it.",
     )
 
+    # TODO: REDO PARSER LOGIC
     parser.add_argument("-a", "--add", type = str, help = "Add your mood after the flag")
     parser.add_argument("-v", "--version", action = "version", version = "%(prog)s 0.1.0", help = "Display current version.")
     parser.add_argument("-l", "--list", action = "store_true", help = "List all logged entries")
@@ -26,7 +27,8 @@ def main() -> None:
 
     print(args.add)
 
-    list_moods()
+    store_mood(str(args.add))
+    purge_database()
     
     
 
@@ -109,6 +111,13 @@ def list_moods():
         table.append(list(data))
 
     return tabulate(table, headers, tablefmt = "outline")
+
+def purge_database():
+    confirm = input("WARNING: ALL DATA WILL BE DELETED!: TYPE OUT 'I UNDERSTAND': ")
+
+    if confirm.lower() == "i understand":
+        connection = sqlite3.connect(PATH_TO_DATABASE)
+        cursor = connection.execute("DROP TABLE mood")
 
 
 
