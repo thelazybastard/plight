@@ -1,7 +1,7 @@
 """
 Author: thelazybastard
 License: MIT License
-Description: Tracks mood and generates visualizations based on it
+Description: Tracks mood and generates an image based on it
 """
 
 import argparse
@@ -34,6 +34,7 @@ def main() -> None:
 
     print(args.add)
 
+    print(pick_image())
     store_mood(str(args.add))
     purge_database()
     
@@ -127,5 +128,30 @@ def purge_database():
         connection.execute("DROP TABLE mood")
 
 
+def pick_image():
+    cursor.execute("SELECT mood FROM mood GROUP BY mood HAVING COUNT(*) = (SELECT MAX(Cnt) FROM(SELECT COUNT(*) as Cnt FROM mood GROUP BY mood) tmp)")
+    result = cursor.fetchone()
 
+    match result[0]:
+        case "joy":
+            image = "./src/plight/images/joy.png"
+        case "trust":
+            image = "./src/plight/images/trust.png"
+        case "fear":
+            image = "./src/plight/images/fear.png"
+        case "surprise":
+            image = "./src/plight/images/surprise.png"
+        case "sadness":
+            image = "./src/plight/images/sadness.png"
+        case "disgust":
+            image = "./src/plight/images/disgust.png"
+        case "anger":
+            image = "./src/plight/images/anger.png"
+        case "anticipation":
+            image = "./src/plight/images/anticipation.png"
+        case _:
+            return None
 
+    return image
+
+    
