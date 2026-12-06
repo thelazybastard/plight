@@ -4,10 +4,12 @@ License: MIT License
 Description: Tracks mood and generates an image based on it
 """
 
-import argparse
-from tabulate import tabulate
+import sys
 import datetime
 import sqlite3
+from PIL import Image
+
+from tabulate import tabulate
 
 PATH_TO_DATABASE = "./src/plight/database/plight_database.db"
 connection = sqlite3.connect(PATH_TO_DATABASE)
@@ -17,27 +19,26 @@ class CouldNotStoreMood(Exception):
     pass
 
 def main() -> None:
-    parser = argparse.ArgumentParser(
-        "plight",
-        description="Plight allows you to document your mood at the end of the day, and generates plots and data based on it.",
-    )
+    args = sys.argv[1:]
 
-    # TODO: REDO PARSER LOGIC
-    parser.add_argument("-a", "--add", type = str, help = "Add your mood after the flag")
-    parser.add_argument("-v", "--version", action = "version", version = "%(prog)s 0.1.0", help = "Display current version.")
-    parser.add_argument("-l", "--list", action = "store_true", help = "List all logged entries")
-    parser.add_argument("-c", "--chart", type = str, help = "Displays a chart of your activity for the day/week/month/year")
-    parser.add_argument("-p", "--purge", action = "store_true", help = "Deletes all logged entries")
-
-
-    args = parser.parse_args()
-
-    print(args.add)
-
-    print(pick_image())
-    store_mood(str(args.add))
-    purge_database()
-    
+    match args[0]:
+        case "add":
+            if len(args) != 2:
+                print("Usage: uv run plight add mood")
+            else:
+                try:
+                    store_mood(args[1])
+                except CouldNotStoreMood as e:
+                    print(e)
+        case "list":
+            list_moods()
+        case "sumimg":
+            image_path = pick_image()
+            if image_path is not None:
+                image = Image.open(image_path)
+                image.show()
+        case _:
+            print("INCORRECT USAGE OF PLIGHT!")
     
 
 def store_mood(text) -> None:
@@ -77,6 +78,7 @@ def get_time():
     # return year and hour
     return (year, time.split(":")[0])
 
+
 def confirm_storage():
     """Confirm storing mood in database"""
 
@@ -105,6 +107,7 @@ def confirm_storage():
     
     return False
 
+
 def list_moods():
     """Return mood currently in database as ASCII art"""
 
@@ -119,6 +122,7 @@ def list_moods():
         table.append(list(data))
 
     return tabulate(table, headers, tablefmt="outline")
+
 
 def purge_database():
     """Delete all data in database"""
