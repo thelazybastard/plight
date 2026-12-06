@@ -1,5 +1,3 @@
-# WORK IN PROGRESS
-
 # Plight
 
 Plight allows you to document your mood at the end of the day, and generates plots and data based on it. 
