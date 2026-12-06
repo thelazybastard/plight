@@ -7,8 +7,8 @@ Description: Tracks mood and generates an image based on it
 import sys
 import datetime
 import sqlite3
-from PIL import Image
 
+from PIL import Image
 from tabulate import tabulate
 
 PATH_TO_DATABASE = "./src/plight/database/plight_database.db"
