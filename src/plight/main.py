@@ -1,3 +1,9 @@
+"""
+Author: thelazybastard
+License: MIT License
+Description: Tracks mood and generates visualizations based on it
+"""
+
 import argparse
 from tabulate import tabulate
 import datetime
