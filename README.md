@@ -52,3 +52,7 @@ This project is licensed under the [MIT License](https://github.com/thelazybasta
 [uv](https://github.com/astral-sh/uv/blob/main/LICENSE-MIT)
 
 [Python](https://www.python.org/)
+
+[Pillow] (https://github.com/python-pillow/Pillow/blob/main/LICENSE)
+
+[tabulate] (https://github.com/astanin/python-tabulate/blob/master/LICENSE)
